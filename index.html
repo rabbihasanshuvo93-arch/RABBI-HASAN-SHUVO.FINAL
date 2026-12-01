@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta name="description" content="The personal portfolio of Rabbi Hasan Shuvo — student, creative mind and aspiring professional video editor from Rajshahi, Bangladesh.">
+  <title>Rabbi Hasan Shuvo — Personal Portfolio</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: { obsidian: '#0A0A0A', paper: '#F4F4F0', crimson: '#E11D2E' } } }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Oswald:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{--bg:#0A0A0A;--fg:#F4F4F0;--accent:#E11D2E;--muted:#92928d;--line:rgba(244,244,240,.15);--panel:#111110}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter, sans-serif;overflow-x:hidden}
+    body.theme-alt{--accent:#D6A84F}
+    body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opacity:.075;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}
+    body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(25% - 1px),rgba(255,255,255,.035) 25%);opacity:.35}
+    a{color:inherit;text-decoration:none}
+    button,input,textarea{font:inherit}
+    button{cursor:pointer}
+    .display{font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.025em}
+    .oswald{font-family:Oswald,sans-serif;text-transform:uppercase}
+    .mono{font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.12em}
+    .brand-name{font:clamp(2rem,4vw,3.1rem)/.95 "Bebas Neue",sans-serif;letter-spacing:.07em}
+    .accent{color:var(--accent)}
+    .muted{color:var(--muted)}
+    .hairline{border-color:var(--line)}
+    .section-wrap{width:100%;max-width:none;padding-inline:clamp(18px,4vw,72px);margin-inline:0}
+    .section-kicker{font:500 10px "JetBrains Mono",monospace;letter-spacing:.2em;color:var(--accent);text-transform:uppercase}
+    .section-title{font:clamp(2.8rem,7vw,6.4rem) Anton,sans-serif;line-height:.92;text-transform:uppercase;letter-spacing:-.035em}
+    .section{padding:118px 0;border-top:1px solid var(--line);position:relative}
+    .grid-lines{background-image:linear-gradient(90deg,transparent calc(25% - .5px),rgba(255,255,255,.045) 25%,transparent calc(25% + .5px),transparent calc(50% - .5px),rgba(255,255,255,.045) 50%,transparent calc(50% + .5px),transparent calc(75% - .5px),rgba(255,255,255,.045) 75%,transparent calc(75% + .5px))}
+    .btn{display:inline-flex;align-items:center;gap:12px;padding:14px 19px;border:1px solid var(--line);font:500 10px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;transition:.25s}
+    .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff;transform:translateY(-3px)}
+    .btn-fill{background:var(--accent);border-color:var(--accent);color:white}
+    .top-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:120}
+    .nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:5px;padding:7px;border:1px solid rgba(255,255,255,.14);background:rgba(10,10,10,.78);backdrop-filter:blur(18px);border-radius:999px;box-shadow:0 10px 40px #0007}
+    .nav a,.nav button{font:10px "JetBrains Mono",monospace;color:#d7d7d1;padding:10px 13px;border-radius:999px;text-transform:uppercase;white-space:nowrap;background:transparent;border:0}
+    .nav a:hover,.nav button:hover{background:var(--accent);color:#fff}
+    .nav .nav-brand{font-family:Anton,sans-serif;font-size:14px;letter-spacing:.04em;color:var(--fg)}
+    .mobile-menu{display:none}
+    .hero{min-height:100svh;display:flex;align-items:center;padding:130px 0 70px;position:relative;overflow:hidden}
+    .hero:before{content:"";position:absolute;width:55vw;height:55vw;right:-12vw;top:15%;background:radial-gradient(circle,rgba(225,29,46,.16),transparent 65%);pointer-events:none}
+    .hero-layout{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:2.5vw}
+    .hero-title{font:clamp(4.2rem,11.5vw,11rem)/.82 "Bebas Neue",sans-serif;letter-spacing:.015em;text-transform:uppercase;margin:25px 0 28px;position:relative;z-index:2}
+    .hero-title span{display:block}
+    .hero-title .outline{-webkit-text-stroke:1px var(--fg);color:transparent}
+    .hero-meta{display:flex;gap:22px;flex-wrap:wrap;color:var(--muted);font:10px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+    .portrait-frame{position:relative;width:min(100%,560px);max-width:560px;margin-left:auto;transform:translate3d(0,0,0)}
+    .portrait-frame:before{content:"";position:absolute;inset:12% -8% -7% 14%;border:1px solid var(--accent);opacity:.65}
+    .portrait-frame:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,10,10,.7));pointer-events:none}
+    .portrait-frame img{display:block;width:100%;height:min(70vh,680px);object-fit:cover;object-position:center 20%;filter:saturate(.78) contrast(1.06);position:relative;z-index:1}
+    .portrait-label{position:absolute;bottom:22px;left:22px;z-index:3;font:10px "JetBrains Mono",monospace;letter-spacing:.14em}
+    .vertical-note{position:absolute;right:25px;bottom:60px;writing-mode:vertical-rl;font:9px "JetBrains Mono",monospace;letter-spacing:.2em;color:var(--muted)}
+    .marquee{overflow:hidden;border-block:1px solid var(--line);padding:18px 0;background:#0d0d0d}
+    .marquee-track{display:flex;width:max-content;animation:marquee 28s linear infinite}
+    .marquee span{font:clamp(1.4rem,3vw,2.5rem) Oswald,sans-serif;text-transform:uppercase;padding:0 26px;white-space:nowrap}
+    .marquee b{color:var(--accent);font-weight:400}
+    @keyframes marquee{to{transform:translateX(-50%)}}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:4vw;align-items:center}
+    .about-photo{position:relative;width:min(100%,440px);max-width:440px}
+    .about-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 20%;filter:grayscale(20%)}
+    .about-photo:after{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--accent);z-index:-1}
+    .body-copy{font-size:clamp(15px,1.5vw,18px);line-height:1.72;color:#c3c3bd;font-weight:300}
+    .info-grid{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line);margin-top:34px}
+    .info-item{padding:17px 10px 17px 0;border-bottom:1px solid var(--line)}
+    .info-item small{display:block;color:var(--muted);font:9px "JetBrains Mono",monospace;letter-spacing:.15em;margin-bottom:8px}
+    .info-item strong{font:500 14px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+    .education-card{display:grid;grid-template-columns:1.05fr .95fr;border:1px solid var(--line);background:var(--panel);margin-top:44px}
+    .education-image{min-height:350px;overflow:hidden}
+    .education-image img{width:100%;height:100%;min-height:350px;object-fit:cover;display:block;filter:contrast(1.03)}
+    .education-content{padding:clamp(25px,5vw,58px);display:flex;flex-direction:column;justify-content:center}
+    .education-content h3{font:clamp(2rem,4vw,3.6rem)/1 Oswald,sans-serif;text-transform:uppercase;margin:15px 0}
+    .education-facts{display:grid;grid-template-columns:1fr 1fr;margin-top:28px;border-top:1px solid var(--line)}
+    .education-facts div{padding:15px 8px 12px 0;border-bottom:1px solid var(--line)}
+    .education-facts small{display:block;font:9px "JetBrains Mono",monospace;color:var(--muted);margin-bottom:6px}
+    .education-facts strong{font:500 14px Oswald,sans-serif;text-transform:uppercase}
+    .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:44px}
+    .feature-card{border:1px solid var(--line);padding:30px;min-height:240px;position:relative;background:linear-gradient(145deg,#141413,#0b0b0b);transition:.3s;overflow:hidden}
+    .feature-card:hover{border-color:var(--accent);transform:translateY(-5px)}
+    .feature-card .number{font:10px "JetBrains Mono",monospace;color:var(--accent)}
+    .feature-card h3{font:clamp(2rem,4vw,3.5rem) Oswald,sans-serif;text-transform:uppercase;margin:42px 0 10px}
+    .feature-card p{color:var(--muted);font-size:13px;line-height:1.7;max-width:380px}
+    .goal-panel{border:1px solid var(--line);padding:clamp(28px,6vw,70px);margin-top:42px;position:relative;overflow:hidden}
+    .goal-panel:after{content:"";position:absolute;width:360px;height:360px;right:-100px;bottom:-180px;border-radius:50%;border:1px solid rgba(225,29,46,.45);box-shadow:0 0 0 35px rgba(225,29,46,.035),0 0 0 70px rgba(225,29,46,.025)}
+    .goal-panel h3{font:clamp(2.4rem,6vw,5.8rem)/.95 Anton,sans-serif;text-transform:uppercase;max-width:850px;position:relative;z-index:1}
+    .project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:42px}
+    .project-card{border:1px solid var(--line);background:#10100f;min-height:290px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;transition:.3s}
+    .project-card:hover{border-color:var(--accent);background:#15100f}
+    .project-visual{height:115px;display:grid;place-items:center;background:repeating-linear-gradient(135deg,#171717 0,#171717 10px,#1d1d1d 10px,#1d1d1d 11px);color:var(--accent)}
+    .project-card h3{font:32px Oswald,sans-serif;text-transform:uppercase;margin:18px 0 6px}
+    .placeholder-tag{font:9px "JetBrains Mono",monospace;color:var(--accent);letter-spacing:.15em}
+    .achievement-empty{border:1px dashed rgba(244,244,240,.25);padding:45px;margin-top:42px;text-align:center;color:var(--muted)}
+    .interest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
+    .interest{border-top:1px solid var(--accent);padding:25px 15px;background:#10100f}
+    .interest h3{font:clamp(1.5rem,3vw,2.3rem) Oswald,sans-serif;text-transform:uppercase;margin:25px 0 0}
+    .football-panel{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;margin-top:42px;padding:clamp(25px,5vw,55px);border:1px solid var(--line);background:radial-gradient(circle at 80% 50%,rgba(225,29,46,.13),transparent 40%),#10100f}
+    .football-mark{font-size:clamp(7rem,17vw,15rem);text-align:center;line-height:1}
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
+    .gallery-tile{min-height:210px;border:1px solid var(--line);background:linear-gradient(135deg,#171717,#090909);display:flex;align-items:end;padding:18px;position:relative;overflow:hidden}
+    .gallery-tile:before{content:"";position:absolute;inset:0;background:linear-gradient(130deg,transparent 35%,rgba(225,29,46,.18));opacity:.7}
+    .gallery-tile span{position:relative;font:10px "JetBrains Mono",monospace;letter-spacing:.12em;color:#ddd}
+    .gallery-tile:hover{border-color:var(--accent)}
+    .contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:8vw;margin-top:42px}
+    .contact-links{display:flex;flex-direction:column;gap:12px;margin-top:25px}
+    .contact-link{display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid var(--line);font:12px "JetBrains Mono",monospace;text-transform:uppercase}
+    .contact-link:hover{color:var(--accent)}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .field{display:flex;flex-direction:column;gap:9px}
+    .field.full{grid-column:1/-1}
+    .field label{font:9px "JetBrains Mono",monospace;letter-spacing:.15em;color:var(--muted);text-transform:uppercase}
+    .field input,.field textarea{background:transparent;border:0;border-bottom:1px solid var(--line);padding:12px 0;color:var(--fg);outline:none;resize:vertical}
+    .field input:focus,.field textarea:focus{border-color:var(--accent)}
+    footer{padding:42px 0 30px;border-top:1px solid var(--line)}
+    .footer-row{display:flex;justify-content:space-between;align-items:end;gap:25px}
+    .backtop{position:fixed;right:22px;bottom:22px;width:44px;height:44px;display:grid;place-items:center;background:var(--accent);color:#fff;border:0;z-index:60;opacity:0;pointer-events:none;transform:translateY(10px);transition:.25s}
+    .backtop.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+    .cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:150;border-radius:50%;transform:translate(-50%,-50%);display:none}
+    .cursor-dot{width:5px;height:5px;background:var(--accent)}
+    .cursor-ring{width:30px;height:30px;border:1px solid var(--accent);transition:width .2s,height .2s}
+    .modal{position:fixed;inset:0;z-index:110;background:#000d;display:none;align-items:center;justify-content:center;padding:20px}
+    .modal.open{display:flex}
+    .modal-box{width:min(520px,100%);background:#111;border:1px solid var(--line);padding:30px;position:relative}
+    .modal-close{position:absolute;right:16px;top:16px;background:none;border:0;color:var(--fg)}
+    #welcome{position:fixed;inset:0;width:100%;min-height:100svh;background:#080808;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;transition:opacity .55s ease,visibility .55s ease}
+    #welcome.hide{opacity:0;visibility:hidden;pointer-events:none}
+    .welcome-inner{width:min(1100px,100%);text-align:center}
+    .welcome-overline{font:10px "JetBrains Mono",monospace;letter-spacing:.25em;color:var(--accent)}
+    .welcome-title{font:clamp(2.5rem,8vw,7rem)/.98 "Bebas Neue",sans-serif;text-transform:uppercase;letter-spacing:.035em;margin:0;opacity:0;transform:translateY(14px);animation:welcomeSimple .8s cubic-bezier(.2,.7,.2,1) .15s forwards;text-shadow:0 0 32px rgba(225,29,46,.16)}
+    @keyframes welcomeSimple{to{opacity:1;transform:translateY(0)}}
+    .skip{background:none;border:0;color:#aaa;font:9px "JetBrains Mono",monospace;letter-spacing:.15em;padding:12px}
+    .skip:hover{color:var(--accent)}
+    @media (pointer:fine){.cursor-dot,.cursor-ring{display:block;z-index:180}body,a,button{cursor:none}}
+    @media(min-width:1500px){.hero-layout{gap:3vw}.portrait-frame{max-width:620px}.section{padding-block:132px}}
+    @media(max-width:850px){
+      .nav{width:calc(100% - 28px);justify-content:space-between}.nav .desktop-links{display:none}.mobile-menu{display:block}
+      .hero-layout{grid-template-columns:1fr;gap:45px}.hero-title{font-size:clamp(4rem,17vw,8rem)}.portrait-frame{width:min(75%,390px);margin:0 auto}
+      .portrait-frame img{height:480px}.vertical-note{display:none}.about-grid,.contact-grid{grid-template-columns:1fr;gap:55px}
+      .about-photo{width:min(70%,330px);margin:0 auto}.education-card{grid-template-columns:1fr}.education-image,.education-image img{min-height:260px;max-height:360px}
+      .football-panel{grid-template-columns:1fr}.football-mark{order:-1}
+    }
+    @media(max-width:560px){
+      .section-wrap{width:100%;padding-inline:17px}.section{padding:82px 0}.nav{top:10px}.nav .nav-brand{font-size:12px}
+      .hero{padding-top:110px}.hero-title{font-size:clamp(3.7rem,19vw,6rem)}.hero-meta{gap:12px;font-size:8px}
+      .portrait-frame{width:82%}.portrait-frame img{height:420px}
+      .cards,.project-grid{grid-template-columns:1fr}.feature-card{min-height:205px}.interest-grid{grid-template-columns:1fr}
+      .gallery-grid{grid-template-columns:1fr 1fr}.gallery-tile{min-height:150px}
+      .info-grid,.education-facts{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
+      .footer-row{align-items:start;flex-direction:column}.section-title{font-size:clamp(2.8rem,14vw,5rem)}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+    /* Reference-inspired editorial sections */
+    #welcome{background:#090909;}
+    .welcome-inner{width:min(1100px,100%);text-align:left;border:1px solid rgba(244,244,240,.18);padding:clamp(28px,6vw,76px);min-height:min(72vh,680px);display:flex;align-items:center;position:relative;background:linear-gradient(120deg,#111 0%,#090909 70%,#1a080b 100%)}
+    .welcome-title{font:clamp(3rem,9.5vw,8.5rem)/.88 Anton,sans-serif;letter-spacing:-.035em;color:#f4f4f0;margin:0;opacity:1;transform:none;animation:none;text-shadow:none;text-align:left}
+    .welcome-title .accent{color:var(--accent)}
+    .goal-panel{background:#e50925;color:#fff;border:0;min-height:360px;display:flex;flex-direction:column;justify-content:center;padding:clamp(30px,7vw,90px);margin-top:42px}
+    .goal-panel:after{border-color:rgba(90,0,12,.25);box-shadow:0 0 0 35px rgba(90,0,12,.08),0 0 0 70px rgba(90,0,12,.05)}
+    .goal-panel .section-kicker{color:#fff}
+    .goal-panel h3{font:clamp(2.8rem,7vw,6.5rem)/.91 Anton,sans-serif;max-width:1050px;color:#fff}
+    .goal-panel .goal-direction{display:inline-block;font:600 11px "JetBrains Mono",monospace;letter-spacing:.2em;margin-bottom:20px;color:#fff}
+    .goal-panel .goal-highlight{color:#65000d}
+    .goal-panel .body-copy{color:#fff;max-width:650px}
+    .football-editorial{position:relative;overflow:hidden;min-height:490px;margin-top:30px;padding:clamp(30px,6vw,75px);background:#090909;display:flex;align-items:center;border-bottom:1px solid rgba(255,255,255,.12)}
+    .football-copy{position:relative;z-index:2}
+    .beautiful-game{font:clamp(4rem,10vw,9rem)/.82 Anton,sans-serif;letter-spacing:-.035em;color:#f5f5f2;margin:25px 0 28px}
+    .beautiful-game span{color:#e50935}
+    .football-caption{display:flex;align-items:center;gap:22px;border-top:1px solid rgba(255,255,255,.35);padding-top:16px;max-width:360px;font:9px "JetBrains Mono",monospace;letter-spacing:.12em}
+    .football-caption strong{font:700 16px Oswald,sans-serif;color:#fff;letter-spacing:0}
+    .football-ghost{position:absolute;left:4%;bottom:-14%;font:clamp(9rem,25vw,24rem)/.8 Anton,sans-serif;color:rgba(255,255,255,.045);white-space:nowrap;pointer-events:none}
+    .football-orbit{position:absolute;right:6%;top:22%;width:100px;height:100px;border:10px double rgba(255,255,255,.12);border-radius:50%}
+    .argentina-panel{position:relative;overflow:hidden;min-height:420px;margin-top:30px;padding:clamp(30px,7vw,85px);display:flex;align-items:center;background:linear-gradient(to bottom,#f3eee4 0 33.33%,#8bd0ee 33.33% 66.66%,#f3eee4 66.66%);color:#202b31}
+    .argentina-content{position:relative;z-index:1}
+    .argentina-content h2{font:clamp(4.4rem,13vw,12rem)/.78 Anton,sans-serif;letter-spacing:-.045em;margin:28px 0;color:#25323a}
+    .argentina-content h2 span{color:#159fbd}
+    .argentina-content p{font:11px "JetBrains Mono",monospace;letter-spacing:.12em;color:#263b45}
+    .argentina-rule{width:110px;height:7px;background:#159fbd;margin-top:22px;box-shadow:0 12px 0 rgba(21,159,189,.65)}
+    @media(max-width:560px){.football-editorial{min-height:390px;padding:26px 20px}.football-orbit{width:65px;height:65px;right:7%;top:12%}.argentina-panel{min-height:340px;padding:28px 22px}.argentina-content h2{font-size:clamp(4rem,18vw,7rem)}.goal-panel{min-height:330px}}
+  </style>
+</head>
+<body>
+  <div class="top-progress" id="progress"></div>
+  <div class="cursor-dot" id="cursorDot"></div><div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Simple welcome intro: appears on every page load. -->
+  <div id="welcome" aria-label="Welcome introduction">
+    <div class="welcome-inner">
+      <h1 class="welcome-title" id="welcomeTitle">WELCOME TO MY<br><span class="accent">PERSONAL PORTFOLIO.</span></h1>
+    </div>
+  </div>
+
+  <!-- Floating navigation dock -->
+  <nav class="nav" aria-label="Main navigation">
+    <a class="nav-brand" href="#home">RHS<span class="accent">.</span></a>
+    <div class="desktop-links flex items-center">
+      <a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#team">Argentina</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+    </div>
+    <button id="themeToggle" type="button" aria-label="Toggle accent theme" title="Toggle accent theme"><i data-lucide="palette" width="16"></i></button>
+    <button class="mobile-menu" id="menuToggle" type="button" aria-label="Open navigation"><i data-lucide="menu" width="18"></i></button>
+  </nav>
+  <div id="mobilePanel" class="hidden fixed top-[66px] left-4 right-4 z-[75] border border-white/15 bg-black/95 p-5 backdrop-blur-xl">
+    <div class="grid grid-cols-2 gap-4 mono text-[10px]">
+      <a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#goals">Goals</a><a href="#projects">Projects</a><a href="#achievements">Achievements</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- 01 / HERO -->
+    <section class="hero grid-lines" id="home">
+      <div class="section-wrap hero-layout">
+        <div class="reveal">
+          <div class="section-kicker">PORTFOLIO / STUDENT PROFILE — 2026</div>
+          <h1 class="hero-title"><span>RABBI</span><span class="outline">HASAN</span><span>SHUVO<span class="accent">.</span></span></h1>
+          <p class="body-copy max-w-xl">A student with a creative mindset, exploring the world of video editing, web design and technology. Building skills today for the creative work of tomorrow.</p>
+          <div class="hero-meta mt-7"><span>RAJSHAHI, BANGLADESH</span><span>HSC 2028</span><span>HUMANITIES</span></div>
+          <div class="flex flex-wrap gap-3 mt-9"><a class="btn btn-fill" href="#about">Explore Portfolio <i data-lucide="arrow-down-right" width="15"></i></a><a class="btn" href="#contact">Get in Touch <i data-lucide="arrow-up-right" width="15"></i></a></div>
+          <div class="mt-12 mono text-[9px] muted">BANGLADESH LIVE TIME (UTC+6) / <span id="clock">--:--:--</span></div>
+        </div>
+        <div class="portrait-frame reveal" id="heroPortrait">
+          <img src="images/profile.jpg" alt="Portrait of Rabbi Hasan Shuvo" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<div class=&quot;h-[480px] grid place-items-center border border-white/20 muted mono text-xs&quot;>PROFILE PHOTO</div>')">
+          <div class="portrait-label">FIG. 01 — THE CREATIVE MIND</div>
+        </div>
+      </div>
+      <div class="vertical-note">SCROLL TO EXPLORE — 001 / 012</div>
+    </section>
+
+    <div class="marquee" aria-label="Portfolio interests"><div class="marquee-track">
+      <span>VIDEO EDITING <b>✳</b></span><span>WEB DESIGN <b>✳</b></span><span>CREATIVE THINKING <b>✳</b></span><span>TECHNOLOGY <b>✳</b></span><span>VIDEO EDITING <b>✳</b></span><span>WEB DESIGN <b>✳</b></span><span>CREATIVE THINKING <b>✳</b></span><span>TECHNOLOGY <b>✳</b></span>
+    </div></div>
+
+    <!-- 02 / ABOUT -->
+    <section class="section" id="about">
+      <div class="section-wrap about-grid">
+        <div class="about-photo reveal"><img src="images/profile.jpg" alt="Rabbi Hasan Shuvo portrait" onerror="this.style.display='none'"></div>
+        <div class="reveal">
+          <div class="section-kicker">02 / A LITTLE INTRODUCTION</div>
+          <h2 class="section-title mt-5">ABOUT<br><span class="accent">ME.</span></h2>
+          <p class="body-copy mt-7">I am Rabbi Hasan Shuvo, a student of Humanities at Rajshahi Cantonment Public School &amp; College. I am interested in technology, creative design and movies, and I am developing my skills in video editing and web design.</p>
+          <div class="info-grid">
+            <div class="info-item"><small>FULL NAME</small><strong>Rabbi Hasan Shuvo</strong></div>
+            <div class="info-item"><small>LOCATION</small><strong>Rajshahi, Bangladesh</strong></div>
+            <div class="info-item"><small>ACADEMIC YEAR</small><strong>HSC 2028</strong></div>
+            <div class="info-item"><small>CAREER GOAL</small><strong>Video Editor</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / EDUCATION -->
+    <section class="section" id="education">
+      <div class="section-wrap">
+        <div class="section-kicker reveal">03 / ACADEMIC BACKGROUND</div>
+        <h2 class="section-title mt-5 reveal">EDUCATION<span class="accent">.</span></h2>
+        <div class="education-card reveal">
+          <div class="education-image"><img src="images/college.jpg" alt="Rajshahi Cantonment Public School and College building"></div>
+          <div class="education-content">
+            <div class="section-kicker">CURRENT INSTITUTION</div>
+            <h3>Rajshahi Cantonment<br>Public School &amp; College</h3>
+            <p class="muted text-sm leading-7">My current academic institution in Rajshahi, Bangladesh.</p>
+            <div class="education-facts">
+              <div><small>CLASS</small><strong>XI</strong></div>
+              <div><small>DEPARTMENT</small><strong>Humanities</strong></div>
+              <div><small>SESSION</small><strong>HSC 2028</strong></div>
+              <div><small>FORM</small><strong>Shapla</strong></div>
+              <div><small>COLLEGE ROLL</small><strong>676</strong></div>
+              <div><small>LOCATION</small><strong>Rajshahi</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / SKILLS -->
+    <section class="section" id="skills">
+      <div class="section-wrap">
+        <div class="section-kicker reveal">04 / WHAT I AM LEARNING</div>
+        <h2 class="section-title mt-5 reveal">MY <span class="accent">SKILLS.</span></h2>
+        <div class="cards">
+          <article class="feature-card reveal"><div class="number">01 / CREATIVE</div><i data-lucide="clapperboard" class="accent mt-8" width="30"></i><h3>Video Editing</h3><p>Developing visual storytelling, editing techniques and a strong sense of timing.</p></article>
+          <article class="feature-card reveal"><div class="number">02 / DIGITAL</div><i data-lucide="monitor" class="accent mt-8" width="30"></i><h3>Web Design</h3><p>Exploring modern web layouts, responsive interfaces and interactive experiences.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / GOALS -->
+    <section class="section" id="goals">
+      <div class="section-wrap">
+        <div class="section-kicker reveal">05 / LOOKING AHEAD</div>
+        <h2 class="section-title mt-5 reveal">MY <span class="accent">GOALS.</span></h2>
+        <div class="goal-panel reveal">
+          <div class="section-kicker">THE DIRECTION</div>
+          <h3 class="mt-6"><span class="goal-direction">THE DIRECTION</span><br>BECOMING A <span class="goal-highlight">PROFESSIONAL VIDEO EDITOR.</span></h3>
+          <p class="body-copy mt-7 max-w-2xl">My goal is to keep learning, practise consistently and develop the creative and technical skills needed to build a future in professional video editing.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 / PROJECTS -->
+    <section class="section" id="projects">
+      <div class="section-wrap">
+        <div class="section-kicker reveal">06 / WORK IN PROGRESS</div>
+        <h2 class="section-title mt-5 reveal">SELECTED <span class="accent">PROJECTS.</span></h2>
+        <p class="muted text-sm mt-5 max-w-xl reveal">These are sample project placeholders for future work. They are not presented as completed personal projects.</p>
+        <div class="project-grid">
+          <article class="project-card reveal"><div class="project-visual"><i data-lucide="film" width="42" height="42"></i></div><div><div class="placeholder-tag">SAMPLE PLACEHOLDER / 01</div><h3>Video Editing</h3><p class="muted text-xs">A space for a future editing project.</p></div></article>
+          <article class="project-card reveal"><div class="project-visual"><i data-lucide="layout-template" width="42" height="42"></i></div><div><div class="placeholder-tag">SAMPLE PLACEHOLDER / 02</div><h3>Web Design</h3><p class="muted text-xs">A space for a future website project.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 / ACHIEVEMENTS -->
+    <section class="section" id="achievements">
+      <div class="section-wrap">
+        <div class="section-kicker reveal">07 / MILESTONES</div>
+        <h2 class="section-title mt-5 reveal">ACHIEVE<span class="accent">MENTS.</span></h2>
+        <div class="achievement-empty reveal"><i data-lucide="award" width="34" class="accent mx-auto mb-5"></i><p class="mono text-[10px]">YOUR CERTIFICATES &amp; ACCOMPLISHMENTS WILL APPEAR HERE</p><p class="text-xs mt-3">No achievements have been added yet.</p></div>
+      </div>
+    </section>
+
+    <!-- 08 / HOBBIES -->
+    <section class="section" id="hobbies">
+      <div class="section-wrap">
+        <div class="section-kicker reveal">08 / OUTSIDE THE CLASSROOM</div>
+        <h2 class="section-title mt-5 reveal">HOBBIES &amp; <span class="accent">INTERESTS.</span></h2>
+        <div class="interest-grid">
+          <div class="interest reveal"><i data-lucide="cpu" class="accent" width="26"></i><h3>Technology</h3></div>
+          <div class="interest reveal"><i data-lucide="pen-tool" class="accent" width="26"></i><h3>Designing</h3></div>
+          <div class="interest reveal"><i data-lucide="clapperboard" class="accent" width="26"></i><h3>Movies</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 / FOOTBALL -->
+    <section class="section" id="football">
+      <div class="section-wrap">
+        <div class="section-kicker reveal">09 / FAVOURITE SPORT</div>
+        <div class="football-editorial reveal">
+          <div class="football-copy">
+            <div class="section-kicker">FAVOURITE SPORT / 001</div>
+            <h2 class="beautiful-game">THE BEAUTIFUL<br><span>GAME.</span></h2>
+            <div class="football-caption"><span>FAVOURITE SPORT</span><strong>FOOTBALL</strong></div>
+          </div>
+          <div class="football-ghost" aria-hidden="true">FOOTBALL</div>
+          <div class="football-orbit" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 / FAVOURITE TEAM -->
+    <section class="section" id="team">
+      <div class="section-wrap">
+        <div class="section-kicker reveal">10 / FAVOURITE TEAM</div>
+        <div class="argentina-panel reveal">
+          <div class="argentina-content">
+            <div class="section-kicker">MY TEAM / NATIONAL SIDE</div>
+            <h2>ARGEN<br><span>TINA.</span></h2>
+            <p>MY FAVOURITE FOOTBALL TEAM IS ARGENTINA.</p>
+            <div class="argentina-rule"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 / GALLERY -->
+    <section class="section" id="gallery">
+      <div class="section-wrap">
+        <div class="section-kicker reveal">10 / VISUAL JOURNAL</div>
+        <h2 class="section-title mt-5 reveal">PERSONAL <span class="accent">GALLERY.</span></h2>
+        <p class="muted text-sm mt-5 reveal">Gallery spaces are ready for photographs to be added later.</p>
+        <div class="gallery-grid">
+          <button class="gallery-tile reveal" data-gallery="01 — PERSONAL MOMENTS"><span>01 / PERSONAL MOMENTS</span></button>
+          <button class="gallery-tile reveal" data-gallery="02 — CAMPUS LIFE"><span>02 / CAMPUS LIFE</span></button>
+          <button class="gallery-tile reveal" data-gallery="03 — CREATIVE JOURNAL"><span>03 / CREATIVE JOURNAL</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 / CONTACT -->
+    <section class="section" id="contact">
+      <div class="section-wrap">
+        <div class="section-kicker reveal">11 / START A CONVERSATION</div>
+        <h2 class="section-title mt-5 reveal">GET IN <span class="accent">TOUCH.</span></h2>
+        <div class="contact-grid">
+          <div class="reveal">
+            <p class="body-copy">Have a question or want to connect? Use the contact form or find me on Facebook.</p>
+            <div class="contact-links">
+              <a class="contact-link" href="https://www.facebook.com/share/1Equo6LLNa/" target="_blank" rel="noopener noreferrer"><span>Facebook Profile</span><i data-lucide="arrow-up-right" width="16"></i></a>
+              <a class="contact-link" href="#" id="emailLink"><span>Gmail — Add Email</span><i data-lucide="arrow-up-right" width="16"></i></a>
+              <a class="contact-link" href="#" id="instagramLink"><span>Instagram — Add Link</span><i data-lucide="arrow-up-right" width="16"></i></a>
+              <a class="contact-link" href="#" id="phoneLink" hidden><span>Phone</span><i data-lucide="phone" width="16"></i></a>
+            </div>
+            <p class="mono text-[9px] muted mt-8">BANGLADESH LIVE TIME (UTC+6) / <span id="clock2">--:--:--</span></p>
+          </div>
+          <form class="form-grid reveal" id="contactForm">
+            <div class="field"><label for="visitorName">Your Name</label><input id="visitorName" name="name" required autocomplete="name" placeholder="Enter your name"></div>
+            <div class="field"><label for="visitorEmail">Your Email</label><input id="visitorEmail" name="email" type="email" required autocomplete="email" placeholder="name@example.com"></div>
+            <div class="field full"><label for="visitorSubject">Subject</label><input id="visitorSubject" name="subject" required placeholder="What is this about?"></div>
+            <div class="field full"><label for="visitorMessage">Message</label><textarea id="visitorMessage" name="message" rows="4" required placeholder="Write your message..."></textarea></div>
+            <div class="field full"><button class="btn btn-fill self-start" type="submit">Prepare Email <i data-lucide="send" width="15"></i></button><p class="muted text-[10px]" id="formNote">Your default email application will open with the message prepared.</p></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 13 / FOOTER -->
+  <footer>
+    <div class="section-wrap footer-row">
+      <div><div class="brand-name">RABBI HASAN SHUVO<span class="accent">.</span></div><div class="mono text-[9px] muted mt-3">PERSONAL PORTFOLIO / HSC 2028</div></div>
+      <div class="mono text-[9px] muted">© <span id="year"></span> RABBI HASAN SHUVO<br>RAJSHAHI, BANGLADESH</div>
+    </div>
+  </footer>
+
+  <button class="backtop" id="backTop" aria-label="Back to top"><i data-lucide="arrow-up" width="18"></i></button>
+
+  <!-- Contact information modal -->
+  <div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box"><button class="modal-close" id="closeModal" aria-label="Close dialog"><i data-lucide="x"></i></button><div class="section-kicker">CONTACT</div><h2 id="modalTitle" class="oswald text-3xl mt-3">LET'S CONNECT.</h2><p class="muted text-sm mt-4">Use the contact form to prepare an email, or connect through the Facebook link.</p><a class="btn btn-fill mt-6" href="#contact" id="modalContactLink">Go to contact form</a></div>
+  </div>
+
+  <script>
+    /* =========================
+       EDITABLE PERSONAL CONFIG
+       ========================= */
+    const SITE_CONFIG = {
+      email: "rabbihasanshuvo063@gmail.com",
+      instagram: "",             // Add your Instagram profile URL here.
+      phone: "01891495690",       // Public contact number supplied by the site owner.
+      showPhonePublicly: true,   // Public display is enabled as requested.
+      facebook: "https://www.facebook.com/share/1Equo6LLNa/"
+    };
+
+    const $ = (selector, root=document) => root.querySelector(selector);
+    const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
+
+    // Simple, elegant welcome intro on every page load (about 4 seconds total).
+    const welcome = $("#welcome");
+    const skipIntro = () => welcome.classList.add("hide");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.setTimeout(skipIntro, 4000);
+
+    // Lucide icon rendering.
+    if (window.lucide) lucide.createIcons();
+
+    // Mobile navigation.
+    const mobilePanel = $("#mobilePanel");
+    $("#menuToggle").addEventListener("click", () => mobilePanel.classList.toggle("hidden"));
+    $$("#mobilePanel a").forEach(link => link.addEventListener("click", () => mobilePanel.classList.add("hidden")));
+
+    // Accent theme switcher.
+    $("#themeToggle").addEventListener("click", () => document.body.classList.toggle("theme-alt"));
+
+    // Bangladesh local clock.
+    function updateClock() {
+      const time = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Dhaka", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+      }).format(new Date());
+      $("#clock").textContent = time;
+      $("#clock2").textContent = time;
+    }
+    updateClock();
+    window.setInterval(updateClock, 1000);
+    $("#year").textContent = new Date().getFullYear();
+
+    // Scroll progress, back-to-top and reveal animations.
+    const progress = $("#progress");
+    const backTop = $("#backTop");
+    function onScroll() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+      backTop.classList.toggle("show", window.scrollY > 500);
+    }
+    window.addEventListener("scroll", onScroll, {passive:true});
+    onScroll();
+    backTop.addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold:.12});
+    $$(".reveal").forEach(el => observer.observe(el));
+
+    // Subtle desktop hero parallax.
+    const portrait = $("#heroPortrait");
+    if (window.matchMedia("(pointer:fine)").matches && !reducedMotion) {
+      window.addEventListener("mousemove", event => {
+        const x = (event.clientX / window.innerWidth - .5) * 10;
+        const y = (event.clientY / window.innerHeight - .5) * 10;
+        portrait.style.transform = `translate3d(${x}px,${y}px,0)`;
+      }, {passive:true});
+    }
+
+    // Custom cursor on devices with a fine pointer.
+    if (window.matchMedia("(pointer:fine)").matches) {
+      const dot = $("#cursorDot"), ring = $("#cursorRing");
+      let mx = 0, my = 0, rx = 0, ry = 0;
+      window.addEventListener("mousemove", e => {mx=e.clientX;my=e.clientY;dot.style.left=mx+"px";dot.style.top=my+"px";});
+      function cursorLoop(){rx+=(mx-rx)*.18;ry+=(my-ry)*.18;ring.style.left=rx+"px";ring.style.top=ry+"px";requestAnimationFrame(cursorLoop)}
+      cursorLoop();
+      $$("a,button,input,textarea").forEach(el => {
+        el.addEventListener("mouseenter",()=>{ring.style.width="48px";ring.style.height="48px"});
+        el.addEventListener("mouseleave",()=>{ring.style.width="30px";ring.style.height="30px"});
+      });
+    }
+
+    // Public phone link is enabled in SITE_CONFIG as requested.
+    if (SITE_CONFIG.showPhonePublicly && SITE_CONFIG.phone) {
+      const phoneLink = $("#phoneLink");
+      phoneLink.hidden = false;
+      phoneLink.href = "tel:" + SITE_CONFIG.phone.replace(/[^+0-9]/g, "");
+      phoneLink.querySelector("span").textContent = "Phone / " + SITE_CONFIG.phone;
+    }
+
+    // Editable social links.
+    if (SITE_CONFIG.email) {
+      $("#emailLink").href = "mailto:" + SITE_CONFIG.email;
+      $("#emailLink").querySelector("span").textContent = "Gmail";
+    }
+    if (SITE_CONFIG.instagram) {
+      $("#instagramLink").href = SITE_CONFIG.instagram;
+      $("#instagramLink").target = "_blank";
+      $("#instagramLink").rel = "noopener noreferrer";
+      $("#instagramLink").querySelector("span").textContent = "Instagram";
+    }
+
+    // Contact form prepares an email; it does not send automatically.
+    $("#contactForm").addEventListener("submit", event => {
+      event.preventDefault();
+      if (!SITE_CONFIG.email) {
+        $("#formNote").textContent = "Please add your email address in SITE_CONFIG.email inside index.html first.";
+        return;
+      }
+      const data = new FormData(event.currentTarget);
+      const subject = encodeURIComponent(data.get("subject"));
+      const body = encodeURIComponent(
+        "Name: " + data.get("name") + "\nEmail: " + data.get("email") + "\n\n" + data.get("message")
+      );
+      window.location.href = `mailto:${SITE_CONFIG.email}?subject=${subject}&body=${body}`;
+      $("#formNote").textContent = "Your email application has been opened with the message prepared.";
+    });
+
+    // Gallery placeholders open an accessible detail modal.
+    const modal = $("#contactModal");
+    $$(".gallery-tile").forEach(tile => tile.addEventListener("click", () => {
+      $("#modalTitle").textContent = tile.dataset.gallery;
+      $(".modal-box p").textContent = "This gallery space is ready for a photograph to be added later.";
+      modal.classList.add("open");
+    }));
+    $("#closeModal").addEventListener("click", () => modal.classList.remove("open"));
+    $("#modalContactLink").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", event => {if(event.target===modal) modal.classList.remove("open")});
+    document.addEventListener("keydown", event => {if(event.key==="Escape") modal.classList.remove("open")});
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+<rect width="900" height="600" fill="#0A0A0A"/>
+<path d="M0 470 L900 100" stroke="#E11D2E" stroke-opacity=".45" stroke-width="2"/>
+<path d="M0 520 L900 150" stroke="#F4F4F0" stroke-opacity=".12" stroke-width="1"/>
+<text x="55" y="520" fill="#F4F4F0" font-family="Arial,sans-serif" font-size="28" letter-spacing="5">CREATIVE JOURNAL</text>
+<text x="55" y="565" fill="#E11D2E" font-family="monospace" font-size="15">GALLERY PLACEHOLDER / 03</text>
+</svg>
